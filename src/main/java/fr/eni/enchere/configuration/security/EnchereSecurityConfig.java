@@ -47,29 +47,17 @@ public class EnchereSecurityConfig {
 	@Bean
 	SecurityFilterChain web(HttpSecurity http) throws Exception {
 		http.authorizeHttpRequests((authorize) -> authorize
-				.anyRequest().permitAll())
-
-				//to work around spring Forbidden
-				.csrf(csrf -> csrf
-						.ignoringRequestMatchers("/h2-console/**")
-				)
-				.headers(headers -> headers
-						.frameOptions(frame -> frame.sameOrigin())
-				);
-
-		/* target policy
 				.requestMatchers("/encheres").permitAll()
 				.requestMatchers("/css/**").permitAll()
 				.requestMatchers("/images/**").permitAll()
 				.requestMatchers("/").permitAll()
 				.requestMatchers("/monCompte/creer").permitAll()
-				.requestMatchers("/h2-console").permitAll()
-				.anyRequest().authenticated());*/
+				.anyRequest().authenticated());
 
 		http.formLogin(form -> {
-			form.loginPage("/login"); // url permettant d'afficher la page de login
+			form.loginPage("/login");
 			form.permitAll();
-			form.defaultSuccessUrl("/session"); // url appellée si connexion ok
+			form.defaultSuccessUrl("/session");
 		});
 
 		http.logout(form -> {

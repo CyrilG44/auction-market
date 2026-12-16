@@ -121,16 +121,13 @@ class ArticleVenduRowMapper implements RowMapper<ArticleVendu>{
 	
 	@Override
 	public ArticleVendu mapRow(ResultSet rs, int rowNum) throws SQLException {
-		
-		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.S");
-		
 		ArticleVendu article = new ArticleVendu();
 		article.setNoArticle(rs.getLong("no_article"));
 		article.setNomArticle(rs.getString("nom_article"));
 		article.setDescription(rs.getString("description"));
 		article.setImg_article(rs.getString("image_article"));
-		article.setDateDebutEncheres(LocalDateTime.parse(rs.getString("date_debut_encheres"), formatter));
-		article.setDateFinEncheres(LocalDateTime.parse(rs.getString("date_fin_encheres"), formatter));
+		article.setDateDebutEncheres(LocalDateTime.parse(rs.getString("date_debut_encheres")));
+		article.setDateFinEncheres(LocalDateTime.parse(rs.getString("date_fin_encheres")));
 		article.setMiseAPrix(rs.getLong("prix_initial"));
 		article.setPrixDeVente(rs.getLong("prix_vente"));
 		
